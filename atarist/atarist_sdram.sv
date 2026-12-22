@@ -1043,6 +1043,7 @@ wire [1:0] floppy_sel_exclusive = (floppy_sel == 2'b00)?2'b10:floppy_sel;
 fdc1772 fdc1772 (
 	.clkcpu         ( clk_32           ), // system cpu clock.
 	.clk8m_en       ( mhz8_en1         ),
+	.fast           ( system_ctrl[31]  ), // Pocket: fast floppy
 
 	// external set signals
 	.floppy_drive   ( {2'b11, floppy_sel_exclusive} ),
